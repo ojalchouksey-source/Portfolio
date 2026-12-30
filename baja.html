@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baja SAE chassis | Ojal Chouksey</title>
+<meta name="description" content="Ojal Chouksey, mechanical engineering student at UT Austin.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@200;400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="index.html">Ojal Chouksey Portfolio</a><nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+
+<div class="case-head photo"><img src="assets/img/baja-team.webp" width="1800" height="1200" alt="" style="object-position:50% 40%"><div class="wrap"><a class="back" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All work</a><h1>Baja SAE chassis</h1><p>The steel frame of Longhorn Baja’s off-road race car, from CAD and FEA to the final weld.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>Role</dt><dd>Chassis Design Engineer</dd></div><div><dt>Dates</dt><dd>July 2025 to present</dd></div><div><dt>Tools</dt><dd>SolidWorks, ANSYS, MATLAB, TIG welder</dd></div><div><dt>Result</dt><dd>Half the weight of the first concept</dd></div></dl>
+
+<div class="step"><div><h2>Start with the tubes the rules require</h2><p>Baja SAE rules name the primary members of the frame, from the rear roll hoop to the cross members at the nose. The layout starts as a 3D sketch of those members, before any of them becomes a tube.</p></div>
+<figure class="cad"><img src="assets/img/baja-v6.webp" width="598" height="537" alt="Line sketch of a Baja frame with cross members labelled FLC, ALC and BLC"><figcaption>An early version as a 3D sketch. FLC, ALC and BLC are cross members named in the rules.</figcaption></figure></div>
+
+<div class="step flip"><div><h2>Ten iterations, half the weight</h2><p>I used ANSYS and MATLAB to check load cases, weight distribution and aerodynamics, and to validate torsional rigidity, strength and impact performance before we built anything.</p><p>Over ten iterations the frame lost 50% of the first concept’s weight and kept its structural integrity.</p></div>
+<figure class="cad"><img src="assets/img/baja-driver.webp" width="556" height="429" loading="lazy" alt="CAD model of a tube frame with a seated driver model inside"><figcaption>A later version with a driver model seated inside.</figcaption></figure></div>
+
+<div class="step"><div><h2>Welding it straight</h2><p>Welding heat pulls a tube frame out of shape. I developed jigs and fixtures to hold the geometry, make joints repeatable and limit distortion.</p><p>I led a TIG welding team of more than five engineers through the final chassis, checking weld quality and alignment against the structural and safety rules.</p></div>
+<figure class="frame crop-sq"><img src="assets/img/baja-dusk.webp" style="object-position:50% 62%" width="1200" height="1800" loading="lazy" alt="The Longhorn Baja team in a field at dusk with car 185"><figcaption>The team with car 185.</figcaption></figure></div>
+<nav class="next" aria-label="Projects"><a href="projects.html"><span>Back to</span>All work</a><a href="gearbox.html"><span>Next project</span>RC car center gearbox</a></nav>
+</div>
+
+</main>
+</body>
+</html>

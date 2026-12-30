@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print bed lift | Ojal Chouksey</title>
+<meta name="description" content="Ojal Chouksey, mechanical engineering student at UT Austin.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@200;400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="index.html">Ojal Chouksey Portfolio</a><nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+
+<div class="case-head"><div class="wrap"><a class="back" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All work</a><h1>Print bed lift for swarm 3D printing</h1><p>At UT’s SiDi Lab, several robot arms print parts on a shared heated bed. The bed lifts each part into position, cools it and releases it, so printing can go on without an operator.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>Role</dt><dd>Undergraduate Research Assistant</dd></div><div><dt>Dates</dt><dd>August 2026 to present</dd></div><div><dt>Tools</dt><dd>SolidWorks, Onshape, ANSYS, KiCad</dd></div><div><dt>Result</dt><dd>Safety factor 3.2 at full extension</dd></div></dl>
+
+<div class="step"><div><h2>The problem</h2><p>When I joined, the bed rose unevenly, with up to a 2 mm height error at two spots. Print layers are only a fraction of a millimeter thick, so that was enough to ruin prints.</p><p>The original designer was moving on, so I took over the lift and redesigned it myself.</p></div>
+<figure class="frame"><img src="assets/img/lift.svg" width="1200" height="640" alt="Diagram of the lift: before, a bending cross member tilts the bed; after, added bracing keeps it level"><figcaption>Simplified diagram, not to scale. Bending is exaggerated so you can see it.</figcaption></figure></div>
+
+<div class="step flip"><div><h2>Finding the cause</h2><p>I built an ANSYS model of how the lift bends and carries stress under the bed’s weight. It showed the cross members bending far enough to tilt the bed, and the earlier design failing at full extension.</p><p>I was retrofitting a design I hadn’t made, so every change had to work inside its existing frame.</p></div>
+<div><h3>Options I weighed</h3><table><thead><tr><th scope="col">Option</th><th scope="col">Outcome</th></tr></thead><tbody><tr><td>Let the print head probe the bed and adjust the toolpath in firmware</td><td>Set aside. I didn’t yet have the controls background to make it work.</td></tr><tr><td>Brace the cross members so they carry the load</td><td>Chosen</td></tr></tbody></table></div></div>
+
+<div class="step"><div><h2>Six iterations</h2><p>I revised the lift six times in SolidWorks and Onshape, checking each version with FEA and hardware tests before moving on. Adding bracing to the cross members fixed it.</p><p>The current design has a safety factor of 3.2 at full extension, and I’m validating it on the physical lift.</p></div>
+<div><h3>What’s next</h3><p>Keeping the bed level while it moves is really a control problem. The lab’s next stage is a closed loop that ties the arms and the bed together: reading bed temperatures, controlling individual heater zones and telling the arms where everything is.</p><p>That’s why I want to study dynamic systems and control next.</p></div></div>
+<nav class="next" aria-label="Projects"><a href="projects.html"><span>Back to</span>All work</a><a href="baja.html"><span>Next project</span>Baja SAE chassis</a></nav>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC car center gearbox | Ojal Chouksey</title>
+<meta name="description" content="Ojal Chouksey, mechanical engineering student at UT Austin.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@200;400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="index.html">Ojal Chouksey Portfolio</a><nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="projects.html" aria-current=page>Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+
+<div class="case-head"><div class="wrap"><a class="back" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All work</a><h1>RC car center gearbox</h1><p>A 3D-printed, two-stage gearbox for a four-wheel-drive RC race car, redesigned after its smallest gear failed a fatigue check.</p></div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>My part</dt><dd>Motor mount, gear stages, housing and overall ratio. My partner had the axle gearboxes and differentials.</dd></div><div><dt>Course</dt><dd>ME 338 Machine Elements, fall 2026</dd></div><div><dt>Tools</dt><dd>SolidWorks, SolidWorks Simulation, Bambu P1S</dd></div><div><dt>Result</dt><dd>Peak pinion tooth stress down from 30.6 to 9.5 MPa</dd></div></dl>
+
+<div class="sweep"><h2>Choosing the ratio</h2>
+<p>A low ratio gives more top speed but works the motor close to stall. A high one is gentle on the motor and runs out of speed. Drag the slider to see the trade-off.</p>
+<div class="sweep-grid"><div>
+<label for="n">Overall gear ratio <output id="n-out" for="n">9.52 : 1</output></label>
+<input type="range" id="n" min="5" max="14" step="0.02" value="9.52">
+<dl><dt>Top speed</dt><dd id="top">12.2 m/s</dd><dt>Time to 9.2 m/s</dt><dd id="hit">1.40 s</dd><dt>Motor torque at launch</dt><dd id="tq">104 mN·m (53% of stall)</dd></dl>
+<button type="button" id="reset">Back to 9.52</button></div>
+<figure><svg viewBox="0 0 600 340" role="img" aria-label="Car speed against time for the chosen gear ratio">
+<path class="grid" d="M46 300H586M46 230H586M46 160H586M46 90H586M46 20H586"/>
+<path class="target" d="M46 171.2H586" stroke-width="1.5" stroke-dasharray="6 5"/><text class="goal" x="584" y="192" text-anchor="end">target 9.2 m/s</text>
+<g text-anchor="end"><text x="38" y="305">0</text><text x="38" y="235">5</text><text x="38" y="165">10</text><text x="38" y="95">15</text><text x="38" y="26">20</text></g>
+<g text-anchor="middle"><text x="46" y="325">0</text><text x="181" y="325">1</text><text x="316" y="325">2</text><text x="451" y="325">3</text><text x="580" y="325">4 s</text></g>
+<text x="54" y="40">Speed (m/s)</text>
+<path id="picked" fill="none" stroke-width="3"/><path id="curve" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+<figcaption>Blue is your ratio. Grey is 9.52, the one I picked. These are calculated from a published motor curve and an estimated 2.14 kg car, not measured on track.</figcaption></figure></div>
+</div>
+
+<div class="step"><div><h2>The first pinion would have failed</h2><p>Version 2.0 used one spur stage with small module-1 teeth. The 15-tooth motor pinion saw 16.3 MPa in bending, above the 12.5 MPa I assumed for the fatigue strength of printed PETG.</p><p>FEA gave a higher number because it includes the fillet at the tooth root: 30.6 MPa, a static safety factor of 1.47. The pinion was also held on a round shaft by friction and glue.</p></div>
+<figure class="frame"><img src="assets/img/fea-before.webp" width="820" height="700" loading="lazy" alt="Stress plot of the module 1 pinion with a peak of 30.6 MPa"><figcaption>Version 2.0 pinion under its worst tooth load.</figcaption></figure></div>
+
+<div class="step flip"><div><h2>Bigger teeth, two stages</h2><p>I split the 2.8:1 reduction into 15/28 and 16/24 and moved to module 1.5. Thicker teeth on a larger gear cut the stress, and the overall ratio stayed at 9.52.</p><p>No gear relies on glue now. The pinion has a D-shaped bore with two grub screws in brass inserts, the 28 and 16-tooth gears print as one piece, and the output gear sits on a hex shaft.</p></div>
+<div class="two"><figure class="frame"><img src="assets/img/gear-v20.webp" width="780" height="614" loading="lazy" alt="Top view of the version 2.0 gearbox with one spur stage"><figcaption>Version 2.0, one stage</figcaption></figure><figure class="frame"><img src="assets/img/gear-v21.webp" width="780" height="614" loading="lazy" alt="Top view of the version 2.1 gearbox with two compound stages"><figcaption>Version 2.1, two stages</figcaption></figure></div></div>
+
+<div class="step"><div><h2>What changed</h2><table><caption>Motor pinion, 15 teeth</caption><thead><tr><td></td><th scope="col">2.0</th><th scope="col">2.1</th></tr></thead><tbody><tr><th scope="row">Module</th><td>1 mm</td><td>1.5 mm</td></tr><tr><th scope="row">Peak tooth stress (FEA)</th><td>30.6 MPa</td><td>9.5 MPa</td></tr><tr><th scope="row">Static safety factor</th><td>1.47</td><td>4.70</td></tr><tr><th scope="row">Fatigue safety factor</th><td>0.77</td><td>1.40</td></tr></tbody></table>
+<p>At the next design review we switched to a stronger 7.2 V motor curve, which drops the new pinion’s fatigue factor to about 0.95. So the gears moved from PETG to carbon-fiber nylon, with a spare pinion on the print plate.</p></div>
+<figure class="cad"><img src="assets/img/gear-box.webp" width="1080" height="680" loading="lazy" alt="CAD render of the two-stage gearbox with its motor cradle"><figcaption>Version 2.1 in CAD. The motor sits in the cradle on the left.</figcaption></figure></div>
+
+<div class="step flip"><div><h2>What I’d do next</h2><p>Add a slipper clutch or a current limit, so a jammed wheel can’t send full motor torque through one axle. I’d also test printed samples to replace my assumed fatigue strength with a measured one.</p><p>Two lessons I’m keeping: check that both gears in a pair share the same pitch, and never glue a gear to a round shaft.</p></div>
+<div class="two"><figure class="frame"><img src="assets/img/note-ratio.webp" width="1200" height="1520" loading="lazy" alt="Handwritten notebook page on choosing the overall gear ratio"><figcaption>Notebook, 24 October</figcaption></figure><figure class="frame"><img src="assets/img/note-fea.webp" width="1200" height="1520" loading="lazy" alt="Handwritten notebook page reviewing gear stress in version 2.1"><figcaption>Notebook, 5 November</figcaption></figure></div></div>
+<nav class="next" aria-label="Projects"><a href="projects.html"><span>Back to</span>All work</a><a href="formula.html"><span>Next project</span>Formula SAE frame</a></nav>
+</div>
+<script src="assets/ratio.js"></script>
+
+</main>
+</body>
+</html>
